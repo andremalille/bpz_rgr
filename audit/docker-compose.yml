@@ -1,0 +1,28 @@
+name: wg-audit
+services:
+  webgoat:
+    image: ${WG_IMAGE:-webgoat-audit:before}
+    container_name: wg-target
+    networks: [isolated]          # internal network: no route to the outside
+    mem_limit: 1400m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/WebGoat/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  gateway:
+    image: alpine/socat
+    container_name: wg-gateway
+    command: TCP-LISTEN:8080,fork,reuseaddr TCP:webgoat:8080
+    ports: ["127.0.0.1:8080:8080"]   # loopback only, never published to the LAN
+    networks: [isolated, host_access]
+    depends_on: [webgoat]
+  attacker:
+    image: curlimages/curl
+    container_name: wg-attacker
+    entrypoint: ["sleep", "infinity"]
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true
+  host_access: {}

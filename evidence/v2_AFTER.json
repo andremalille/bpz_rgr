@@ -1,0 +1,9 @@
+{
+  "assignment" : "SqlInjectionLesson6a",
+  "attemptWasMade" : true,
+  "feedback" : "No results matched. Try Again.",
+  "feedbackArgs" : null,
+  "lessonCompleted" : false,
+  "output" : "<br> Your query was: SELECT * FROM user_data WHERE last_name = ?",
+  "outputArgs" : null
+}

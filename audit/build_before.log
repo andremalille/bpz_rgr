@@ -1,0 +1,55 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.webgoat
+#1 transferring dockerfile: 1.34kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk-noble
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 0.1s
+#3 transferring context: 2B 0.1s done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/library/eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c
+#5 resolve docker.io/library/eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c
+#5 resolve docker.io/library/eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c 0.2s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 170.07kB 1.4s done
+#4 DONE 1.6s
+
+#6 [build 2/4] WORKDIR /src
+#6 CACHED
+
+#7 [build 3/4] COPY WebGoat/ /src/
+#7 CACHED
+
+#8 [build 4/4] RUN --mount=type=cache,target=/root/.m2     for f in mvnw $(find .mvn -name "*.properties" -o -name "*.config"); do tr -d '\r' < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done     && chmod +x mvnw     && ./mvnw -B -q clean package -DskipTests -Dmaven.test.skip=true     && cp target/webgoat-*.jar /webgoat.jar
+#8 CACHED
+
+#9 [stage-1 3/4] COPY --from=build --chown=webgoat /webgoat.jar /home/webgoat/webgoat.jar
+#9 CACHED
+
+#10 [stage-1 2/4] RUN useradd -ms /bin/bash webgoat
+#10 CACHED
+
+#11 [stage-1 4/4] WORKDIR /home/webgoat
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:438bdf44a0ea44a349373d8b9cbdde348e40f5a198929209318df7abd270e09c 0.0s done
+#12 exporting config sha256:7a34dfc9feb3557e582b07e1ba3bf06d46595367c52de28d722add910e8680d4 0.0s done
+#12 exporting attestation manifest sha256:58746e097e3aa471cd2bfbb87e575c4169f1364c9cd380e7ff999f074bffacd7
+#12 exporting attestation manifest sha256:58746e097e3aa471cd2bfbb87e575c4169f1364c9cd380e7ff999f074bffacd7 0.2s done
+#12 exporting manifest list sha256:074c3ce490f20d40eb5069f19685c69f42848048d39ad373867d3aaa9ebfe8b5 0.0s done
+#12 naming to docker.io/library/webgoat-audit:before 0.0s done
+#12 unpacking to docker.io/library/webgoat-audit:before 0.1s done
+#12 DONE 1.2s
+BUILD_EXIT=0

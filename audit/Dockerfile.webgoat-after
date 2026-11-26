@@ -1,0 +1,22 @@
+# "After" image: builds WebGoat from the patched local source tree and runs the regression
+# tests for the 5 confirmed vulnerabilities before packaging, so a failing fix breaks the build.
+FROM docker.io/eclipse-temurin:25-jdk-noble AS build
+WORKDIR /src
+COPY WebGoat/ /src/
+ENV MAVEN_OPTS="-Xmx1g"
+RUN --mount=type=cache,target=/root/.m2 \
+    for f in mvnw $(find .mvn -name "*.properties" -o -name "*.config"); do tr -d '\r' < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done \
+    && chmod +x mvnw \
+    && ./mvnw -B -q test \
+      -Dtest=SqlInjectionLesson5aTest,SqlInjectionLesson6aTest,SqlInjectionLesson9Test,CommandInjectionTask3Test,SimpleXXETest \
+      -DfailIfNoTests=true \
+    && ./mvnw -B -q clean package -DskipTests -Dmaven.test.skip=true \
+    && cp target/webgoat-*.jar /webgoat.jar
+
+FROM docker.io/eclipse-temurin:25-jdk-noble
+RUN useradd -ms /bin/bash webgoat
+USER webgoat
+COPY --from=build --chown=webgoat /webgoat.jar /home/webgoat/webgoat.jar
+WORKDIR /home/webgoat
+ENV TZ=Europe/Kyiv
+ENTRYPOINT ["java","-Xmx900m","-Duser.home=/home/webgoat","-Dfile.encoding=UTF-8","--add-opens","java.base/java.lang=ALL-UNNAMED","--add-opens","java.base/java.util=ALL-UNNAMED","--add-opens","java.base/java.lang.reflect=ALL-UNNAMED","--add-opens","java.base/java.text=ALL-UNNAMED","--add-opens","java.desktop/java.beans=ALL-UNNAMED","--add-opens","java.desktop/java.awt.font=ALL-UNNAMED","--add-opens","java.base/sun.nio.ch=ALL-UNNAMED","--add-opens","java.base/java.io=ALL-UNNAMED","-Drunning.in.docker=true","-jar","webgoat.jar","--server.address=0.0.0.0"]

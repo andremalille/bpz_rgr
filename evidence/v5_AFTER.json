@@ -1,0 +1,9 @@
+{
+  "assignment" : "SqlInjectionLesson9",
+  "attemptWasMade" : true,
+  "feedback" : "Still not earning enough or only your own salary must be changed! Better try again and change that.",
+  "feedbackArgs" : null,
+  "lessonCompleted" : false,
+  "output" : "<table><tr><th>USERID<\\/th><th>FIRST_NAME<\\/th><th>LAST_NAME<\\/th><th>DEPARTMENT<\\/th><th>SALARY<\\/th><th>AUTH_TAN<\\/th><\\/tr><tr><td>96134<\\/td><td>Bob<\\/td><td>Franco<\\/td><td>Marketing<\\/td><td>83700<\\/td><td>LO9S2V<\\/td><\\/tr><tr><td>89762<\\/td><td>Tobi<\\/td><td>Barnett<\\/td><td>Development<\\/td><td>77000<\\/td><td>TA9LL1<\\/td><\\/tr><tr><td>37648<\\/td><td>John<\\/td><td>Smith<\\/td><td>Marketing<\\/td><td>64350<\\/td><td>3SL99A<\\/td><\\/tr><tr><td>34477<\\/td><td>Abraham <\\/td><td>Holman<\\/td><td>Development<\\/td><td>50000<\\/td><td>UU2ALK<\\/td><\\/tr><tr><td>32147<\\/td><td>Paulina<\\/td><td>Travers<\\/td><td>Accounting<\\/td><td>46000<\\/td><td>P45JSI<\\/td><\\/tr><\\/table>",
+  "outputArgs" : null
+}

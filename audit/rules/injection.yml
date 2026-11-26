@@ -1,0 +1,18 @@
+rules:
+  - id: rgr-java-sql-string-concat-statement
+    languages: [java]
+    severity: ERROR
+    message: SQL-запит будується конкатенацією рядків і виконується через Statement (CWE-89). Використайте PreparedStatement.
+    metadata: {cwe: "CWE-89"}
+    pattern-either:
+      - pattern: $S.executeQuery("..." + $X + ...)
+      - pattern: $S.executeUpdate("..." + $X + ...)
+      - pattern: $S.execute("..." + $X + ...)
+  - id: rgr-java-os-command-shell
+    languages: [java]
+    severity: ERROR
+    message: Команда ОС виконується через оболонку з даними, що можуть контролюватися користувачем (CWE-78).
+    metadata: {cwe: "CWE-78"}
+    pattern-either:
+      - pattern: new ProcessBuilder($SHELL, $SW, $CMD)
+      - pattern: Runtime.getRuntime().exec(...)
